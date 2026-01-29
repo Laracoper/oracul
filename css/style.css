@@ -1,0 +1,103 @@
+/* Сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Фон */
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0c1a2b, #2a1e4f); /* Темный градиент */
+    color: #fff;
+    position: relative;
+}
+
+/* Контейнер предсказания */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: rgba(255,255,255,0.1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    z-index: 10;
+    width: 300px; /* фиксированная ширина */
+    max-width: 100%; /* Гарантирует, что контейнер не будет растягиваться больше, чем на 100% ширины */
+    box-sizing: border-box; /* Учитывает padding в ширине контейнера */
+}
+
+/* Заголовок */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Кнопки */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#getPredictionBtn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#getPredictionBtn:hover {
+    background-color: #45a049;
+}
+
+#copyPredictionBtn {
+    background-color: #2196f3;
+    color: white;
+}
+
+#copyPredictionBtn:hover {
+    background-color: #1976d2;
+}
+
+/* Контейнер текста предсказания */
+.prediction-container {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    opacity: 0;
+    transform: scale(0); /* Изначально скрыт и уменьшен */
+}
+
+/* Анимация появления предсказания */
+@keyframes scaleAppear {
+    0% { opacity: 0; transform: scale(0); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.show-prediction {
+    animation: scaleAppear 0.8s ease-out forwards; /* Плавное увеличение */
+}
+
+/* Звезды */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: yellow;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+/* Мерцание звезд */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
